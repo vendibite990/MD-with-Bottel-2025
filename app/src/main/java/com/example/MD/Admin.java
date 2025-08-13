@@ -134,6 +134,9 @@ public class Admin extends AppCompatActivity {
 
         SharedPreferences sharedPreferences = getSharedPreferences("p006", MODE_PRIVATE);
 
+        String val = sharedPreferences.getString("valuee","");
+        value.setText(val);
+
         String email = sharedPreferences.getString("email","");
         owner_email.setText(email);
         String phone1 = sharedPreferences.getString("phone","");
@@ -194,8 +197,7 @@ public class Admin extends AppCompatActivity {
         dish4.setText(dish4name);
         dish5name = sharedPreferences.getString("dish5", "");
         dish5.setText(dish5name);
-        String val = sharedPreferences.getString("valuee","");
-        value.setText(val);
+
 
         String dish3q = sharedPreferences.getString("dish3quant", "");
         dish3quant.setText(dish3q);
@@ -213,6 +215,7 @@ public class Admin extends AppCompatActivity {
             paid.setVisibility(View.GONE);
             free.setVisibility(View.VISIBLE);
         }
+
 
 
 
@@ -380,26 +383,25 @@ public class Admin extends AppCompatActivity {
             }
         });
 
-
         free.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 value.setText("free");
                 free.setVisibility(View.GONE);
                 paid.setVisibility(View.VISIBLE);
-
             }
         });
 
         paid.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                value.setText("paid");
+                value.setText("paid"); // ✅ set this hidden TextView
                 paid.setVisibility(View.GONE);
                 free.setVisibility(View.VISIBLE);
-
             }
         });
+
+
 
 
 
@@ -461,6 +463,7 @@ public class Admin extends AppCompatActivity {
                 editor.putString("dishstatus4",dish4status.getText().toString().trim());
                 editor.putString("dishstatus5",dish5status.getText().toString().trim());
                 editor.putString("valuee",value.getText().toString().trim());
+
 
 
 
